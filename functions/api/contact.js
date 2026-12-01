@@ -63,6 +63,7 @@ export async function onRequestPost({ request, env }) {
   }).then(r => r.json()).catch(() => ({ success: false }));
 
   if (!tsRes.success) {
+    console.warn('turnstile_failed', JSON.stringify({ codes: tsRes['error-codes'] ?? [], hostname: tsRes.hostname ?? '' }));
     return json({ error: 'turnstile_failed' }, 403);
   }
 

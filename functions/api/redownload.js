@@ -96,16 +96,27 @@ export async function onRequestPost({ request, env }) {
   if (env.TURNSTILE_SECRET_KEY) {
     if (!turnstileToken) return json({ error: 'turnstile_missing' }, 403);
 
-    const tsRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        secret: env.TURNSTILE_SECRET_KEY,
-        response: turnstileToken,
-      }),
-    });
-    const tsData = await tsRes.json();
-    if (!tsData.success) return json({ error: 'turnstile_failed' }, 403);
+    const ip = request.headers.get('CF-Connecting-IP') ?? '';
+    let tsData;
+    try {
+      const tsRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: turnstileToken,
+          remoteip: ip,
+        }),
+      });
+      tsData = await tsRes.json();
+    } catch {
+      console.warn('turnstile_failed', JSON.stringify({ codes: ['siteverify_unreachable'], hostname: '' }));
+      return json({ error: 'turnstile_failed' }, 403);
+    }
+    if (!tsData.success) {
+      console.warn('turnstile_failed', JSON.stringify({ codes: tsData['error-codes'] ?? [], hostname: tsData.hostname ?? '' }));
+      return json({ error: 'turnstile_failed' }, 403);
+    }
   }
 
   // ─── 3. キー正規化（全角英数・全角ハイフン・空白・改行をすべて除去、大文字化） ───

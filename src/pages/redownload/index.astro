@@ -12,6 +12,11 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
   <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow" />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script is:inline>
+      function onTurnstileExpiredOrError() {
+        if (typeof turnstile !== 'undefined') turnstile.reset();
+      }
+    </script>
   </Fragment>
 
   <div class="container-base py-16 md:py-24">
@@ -47,7 +52,13 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
         <!-- Turnstile -->
         <div class="mb-5">
           {turnstileSiteKey
-            ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+            ? <div
+                class="cf-turnstile"
+                data-sitekey={turnstileSiteKey}
+                data-theme="light"
+                data-expired-callback="onTurnstileExpiredOrError"
+                data-error-callback="onTurnstileExpiredOrError"
+              ></div>
             : <p class="text-xs text-slate-400">（開発環境: Turnstile スキップ）</p>
           }
           <p class="field-error hidden text-red-600 text-xs mt-1" id="error-turnstile">認証を完了してください。</p>
@@ -134,8 +145,8 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
           const msg: Record<string, string> = {
             invalid_key:       'ライセンスキーが正しくありません。メールに記載のキーをそのままコピーしてください。',
             unknown_prefix:    '対応していないキーです。ご確認ください。',
-            turnstile_missing: '認証を完了してください（ページを再読み込みして試してください）。',
-            turnstile_failed:  '認証に失敗しました。ページを再読み込みして試してください。',
+            turnstile_missing: '確認をやり直しています。チェック欄が「成功しました」になったら、もう一度「ダウンロードする」を押してください。',
+            turnstile_failed:  '確認をやり直しています。チェック欄が「成功しました」になったら、もう一度「ダウンロードする」を押してください。',
             file_not_found:    'ファイルが見つかりませんでした。しばらくしてから再度お試しください。',
           };
           showError(msg[body.error] ?? 'エラーが発生しました。しばらくしてから再度お試しください。');
@@ -145,6 +156,9 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'ダウンロードする';
+        if (typeof turnstile !== 'undefined') {
+          turnstile.reset();
+        }
       }
     });
   </script>

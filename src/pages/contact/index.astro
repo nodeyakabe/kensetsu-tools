@@ -12,6 +12,11 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
   <!-- Cloudflare Turnstile スクリプト -->
   <Fragment slot="head">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script is:inline>
+      function onTurnstileExpiredOrError() {
+        if (typeof turnstile !== 'undefined') turnstile.reset();
+      }
+    </script>
   </Fragment>
 
   <!-- パンくず -->
@@ -132,6 +137,8 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
             data-sitekey={turnstileSiteKey}
             data-theme="light"
             data-language="ja"
+            data-expired-callback="onTurnstileExpiredOrError"
+            data-error-callback="onTurnstileExpiredOrError"
           ></div>
           <p class="field-error hidden" id="error-turnstile">認証を完了してください。</p>
         </div>
@@ -340,7 +347,12 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('error-email', 'email'); hasError = true; }
     if (!message) { showError('error-message', 'message'); hasError = true; }
     if (!privacyAgreed) { showError('error-privacy'); hasError = true; }
-    if (!turnstileToken) { showError('error-turnstile'); hasError = true; }
+    if (!turnstileToken) {
+      const errTurnstile = document.getElementById('error-turnstile');
+      if (errTurnstile) errTurnstile.textContent = '認証を完了してください。';
+      showError('error-turnstile');
+      hasError = true;
+    }
     if (hasError) return;
 
     setLoading(true);
@@ -368,7 +380,16 @@ const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim(
         form.classList.add('hidden');
         formSuccess?.classList.remove('hidden');
       } else {
-        formError?.classList.remove('hidden');
+        const body = await res.json().catch(() => ({} as Record<string, string>));
+        if (body.error === 'turnstile_missing' || body.error === 'turnstile_failed') {
+          const errTurnstile = document.getElementById('error-turnstile');
+          if (errTurnstile) {
+            errTurnstile.textContent = '確認をやり直しています。チェック欄が「成功しました」になったら、もう一度「送信する」を押してください。';
+            errTurnstile.classList.remove('hidden');
+          }
+        } else {
+          formError?.classList.remove('hidden');
+        }
       }
     } catch {
       formError?.classList.remove('hidden');
