@@ -106,194 +106,107 @@ const breadcrumbSchema = {
   </Fragment>
 
   <style is:global>
-    /* ===== PCセキュリティ点検ページ (pt-) ===== */
+    /* ===== PCセキュリティ点検ページ (pt2-) ===== */
+
+    /* CSS 変数 */
+    :root {
+      --pt2-navy:        #0F2557;
+      --pt2-green:       #2E7D32;
+      --pt2-green-light: #7BD88F;
+      --pt2-green-bg:    #E8F5EC;
+      --pt2-green-bg-dark: #D3EEDB;
+      --pt2-orange:      #E67700;
+      --pt2-gray:        #6B7280;
+      --pt2-text:        #1A2535;
+      --pt2-text-sub:    #4F5F77;
+      --pt2-border:      #E0EBE4;
+      --pt2-radius:      20px;
+      --pt2-radius-sm:   14px;
+    }
 
     /* レイアウト */
-    .pt-container {
+    .pt2-wrap {
+      position: relative;
+      overflow-x: hidden;
+      background: #FFFFFF;
+    }
+    .pt2-bg-bands {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .pt2-container {
       max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
-    .pt-container-narrow {
+    .pt2-container-narrow {
       max-width: 820px;
       margin: 0 auto;
       padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
-    .pt-section {
-      padding-top: 80px;
-      padding-bottom: 80px;
+    .pt2-section {
+      padding-top: 76px;
+      padding-bottom: 76px;
     }
-    .pt-section-sm {
-      padding-top: 64px;
-      padding-bottom: 64px;
+    .pt2-section-sm {
+      padding-top: 60px;
+      padding-bottom: 60px;
     }
 
     /* タイポグラフィ */
-    .pt-eyebrow {
+    .pt2-eyebrow {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #0E7C86;
+      letter-spacing: 0.16em;
+      color: var(--pt2-green);
       text-transform: uppercase;
       margin: 0 0 10px;
     }
-    .pt-h2 {
+    .pt2-h2 {
       font-size: clamp(1.45rem, 3.6vw, 2.0rem);
       font-weight: 900;
-      color: #1A2535;
+      color: var(--pt2-navy);
       line-height: 1.4;
       margin: 0 0 18px;
     }
-    .pt-lead {
+    .pt2-lead {
       font-size: 15px;
-      color: #4F5F77;
+      color: var(--pt2-text-sub);
       line-height: 1.95;
       margin: 0;
     }
 
-    /* ヒーローグリッド */
-    .pt-hero-grid {
+    /* ヒーロー */
+    .pt2-hero {
+      background: var(--pt2-navy);
+      position: relative;
+    }
+    .pt2-hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      display: block;
+    }
+    .pt2-hero-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 48px;
       align-items: center;
     }
 
-    /* 課題カード */
-    .pt-prob-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .pt-prob-card {
-      background: #FFFFFF;
-      border: 1px solid #E0E8F0;
-      border-radius: 14px;
-      padding: 22px 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .pt-prob-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(14,124,134,0.12);
-      color: #0E7C86;
-      font-weight: 900;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* ステップ */
-    .pt-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      position: relative;
-    }
-    .pt-steps::before {
-      content: '';
-      position: absolute;
-      top: 28px;
-      left: calc(16.67% + 20px);
-      right: calc(16.67% + 20px);
-      height: 2px;
-      background: #C8D5E8;
-      z-index: 0;
-    }
-    .pt-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 0 20px;
-      position: relative;
-      z-index: 1;
-    }
-    .pt-step-num {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #0F2557;
-      color: #fff;
-      font-weight: 900;
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(15,37,87,.2);
-    }
-    .pt-step:last-child .pt-step-num {
-      background: #0E7C86;
-    }
-
-    /* 自動点検カード */
-    .pt-check-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .pt-check-card {
-      background: #FFFFFF;
-      border: 1px solid #E0E8F0;
-      border-radius: 14px;
-      padding: 20px 22px;
-    }
-    .pt-check-badge {
-      display: inline-block;
-      background: #E6EEF8;
-      color: #0F2557;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    /* 質問リスト */
-    .pt-q-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .pt-q-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px 0;
-      border-bottom: 1px dashed #DDE5F0;
-    }
-    .pt-q-item:last-child {
-      border-bottom: none;
-    }
-    .pt-q-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #EBF1FA;
-      color: #0F2557;
-      font-weight: 900;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
     /* 仮画像枠 */
-    .pt-placeholder {
+    .pt2-placeholder {
       border: 2px dashed #C0CEDF;
-      border-radius: 14px;
+      border-radius: var(--pt2-radius);
       background: #F4F7FB;
       display: flex;
       align-items: center;
@@ -304,173 +217,294 @@ const breadcrumbSchema = {
       padding: 24px;
     }
 
-    /* 安心3つの点 */
-    .pt-trust-grid {
+    /* 課題カード */
+    .pt2-prob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .pt2-prob-card {
+      background: #FFFFFF;
+      border-radius: var(--pt2-radius-sm);
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15,37,87,0.07);
+    }
+    .pt2-prob-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(46,125,50,0.10);
+      color: var(--pt2-green);
+      font-weight: 900;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ステップ */
+    .pt2-steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
-    .pt-trust-card {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 16px;
-      padding: 28px 26px;
+    .pt2-step-card {
+      background: #FFFFFF;
+      border-radius: var(--pt2-radius);
+      padding: 32px 28px;
+      box-shadow: 0 6px 24px rgba(15,37,87,0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .pt-trust-num {
-      font-size: 32px;
+    .pt2-step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--pt2-green);
+      color: #fff;
       font-weight: 900;
-      color: #5ECFDA;
-      line-height: 1;
-      margin-bottom: 12px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(46,125,50,0.28);
     }
 
-    /* できないこと */
-    .pt-honest-list {
+    /* 自動点検グリッド */
+    .pt2-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .pt2-check-card {
+      background: #FFFFFF;
+      border-radius: var(--pt2-radius-sm);
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(15,37,87,0.07);
+    }
+    .pt2-check-badge {
+      display: inline-block;
+      background: rgba(46,125,50,0.10);
+      color: var(--pt2-green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* 質問リスト */
+    .pt2-q-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
-    .pt-honest-item {
+    .pt2-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px dashed #C8E0CC;
+    }
+    .pt2-q-item:last-child { border-bottom: none; }
+    .pt2-q-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(46,125,50,0.12);
+      color: var(--pt2-green);
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 左右交互レイアウト */
+    .pt2-alt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 56px;
+    }
+    .pt2-alt-row:last-child { margin-bottom: 0; }
+    .pt2-alt-card {
+      background: #FFFFFF;
+      border-radius: var(--pt2-radius);
+      box-shadow: 0 8px 32px rgba(15,37,87,0.10);
+      padding: 36px;
+      position: relative;
+      z-index: 1;
+      margin-left: -40px;
+    }
+    .pt2-alt-row.reverse .pt2-alt-img  { order: 2; }
+    .pt2-alt-row.reverse .pt2-alt-card { order: 1; margin-left: 0; margin-right: -40px; }
+
+    /* 安心3つ */
+    .pt2-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pt2-trust-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--pt2-radius);
+      padding: 28px 26px;
+    }
+    .pt2-trust-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--pt2-green-light);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    /* できないこと */
+    .pt2-honest-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .pt2-honest-item {
       display: flex;
       gap: 14px;
       padding: 15px 0;
-      border-bottom: 1px solid #EAF0F7;
+      border-bottom: 1px solid #E8F5EC;
       font-size: 14.5px;
       color: #3B4A60;
       line-height: 1.8;
     }
-    .pt-honest-item:last-child {
-      border-bottom: none;
-    }
-    .pt-honest-dash {
-      color: #0F2557;
+    .pt2-honest-item:last-child { border-bottom: none; }
+    .pt2-honest-dash {
+      color: var(--pt2-navy);
       font-weight: 900;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
     /* スペックテーブル */
-    .pt-spec-table {
+    .pt2-spec-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
     }
-    .pt-spec-table tr {
-      border-bottom: 1px solid #E0E8F0;
-    }
-    .pt-spec-table tr:last-child {
-      border-bottom: none;
-    }
-    .pt-spec-table th {
+    .pt2-spec-table tr { border-bottom: 1px solid #E8F5EC; }
+    .pt2-spec-table tr:last-child { border-bottom: none; }
+    .pt2-spec-table th {
       text-align: left;
       font-weight: 700;
-      color: #0F2557;
+      color: var(--pt2-navy);
       padding: 14px 16px 14px 0;
       width: 180px;
       white-space: nowrap;
       vertical-align: top;
     }
-    .pt-spec-table td {
+    .pt2-spec-table td {
       color: #3B4A60;
       padding: 14px 16px 14px 0;
       line-height: 1.75;
     }
 
-    /* 注意事項 */
-    .pt-notice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .pt-notice-card {
-      background: #FFFFFF;
-      border: 1px solid #E0E8F0;
-      border-radius: 14px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     /* FAQ */
-    .pt-faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .pt-faq-card {
+    .pt2-faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .pt2-faq-card {
       background: #FFFFFF;
-      border: 1px solid #E0E8F0;
-      border-radius: 14px;
+      border-radius: var(--pt2-radius-sm);
       padding: 22px 24px;
+      box-shadow: 0 4px 14px rgba(15,37,87,0.07);
     }
 
     /* 関連記事 */
-    .pt-related-grid {
+    .pt2-related-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
-    .pt-related-card {
+    .pt2-related-card {
       background: #FFFFFF;
-      border: 1px solid #E0E8F0;
-      border-radius: 14px;
+      border-radius: var(--pt2-radius-sm);
       padding: 20px 22px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(15,37,87,0.07);
+      transition: box-shadow 0.15s, transform 0.15s;
     }
-    .pt-related-card:hover {
-      border-color: #0F2557;
-      box-shadow: 0 4px 16px rgba(15,37,87,.08);
+    .pt2-related-card:hover {
+      box-shadow: 0 8px 24px rgba(15,37,87,0.14);
+      transform: translateY(-2px);
     }
 
-    /* 価格ボックス */
-    .pt-price-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    /* 価格 */
+    .pt2-price-grid { display: grid; grid-template-columns: 1fr 1fr; }
+
+    /* 注意カード（2段階：画像あり） */
+    .pt2-notice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pt2-notice-card {
+      background: #FFFFFF;
+      border-radius: var(--pt2-radius);
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15,37,87,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     /* レスポンシブ */
     @media (max-width: 860px) {
-      .pt-hero-grid  { grid-template-columns: 1fr; gap: 32px; }
-      .pt-prob-grid  { grid-template-columns: 1fr; }
-      .pt-check-grid { grid-template-columns: 1fr 1fr; }
-      .pt-trust-grid { grid-template-columns: 1fr; gap: 16px; }
-      .pt-notice-grid { grid-template-columns: 1fr; }
-      .pt-related-grid { grid-template-columns: 1fr; }
-      .pt-price-grid { grid-template-columns: 1fr; }
-      .pt-spec-table th { width: 130px; }
+      .pt2-hero-grid       { grid-template-columns: 1fr; gap: 32px; }
+      .pt2-prob-grid       { grid-template-columns: 1fr; }
+      .pt2-check-grid      { grid-template-columns: 1fr 1fr; }
+      .pt2-trust-grid      { grid-template-columns: 1fr; gap: 16px; }
+      .pt2-related-grid    { grid-template-columns: 1fr; }
+      .pt2-price-grid      { grid-template-columns: 1fr; }
+      .pt2-spec-table th   { width: 130px; }
+      .pt2-notice-grid     { grid-template-columns: 1fr; }
     }
     @media (max-width: 639px) {
-      .pt-section  { padding-top: 56px; padding-bottom: 56px; }
-      .pt-section-sm { padding-top: 44px; padding-bottom: 44px; }
-      .pt-container, .pt-container-narrow { padding: 0 18px; }
-      .pt-steps {
+      .pt2-section    { padding-top: 52px; padding-bottom: 52px; }
+      .pt2-section-sm { padding-top: 44px; padding-bottom: 44px; }
+      .pt2-container, .pt2-container-narrow { padding: 0 18px; }
+      .pt2-steps {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 16px;
       }
-      .pt-steps::before { display: none; }
-      .pt-step { flex-direction: row; text-align: left; gap: 18px; padding: 0; }
-      .pt-step-num { margin-bottom: 0; flex-shrink: 0; }
-      .pt-check-grid { grid-template-columns: 1fr; }
-      .pt-spec-table th { width: 110px; font-size: 13px; }
-      .pt-spec-table td { font-size: 13px; }
+      .pt2-check-grid { grid-template-columns: 1fr; }
+      .pt2-spec-table th { width: 110px; font-size: 13px; }
+      .pt2-spec-table td { font-size: 13px; }
+      /* 左右交互 → 縦積み・重なりなし */
+      .pt2-alt-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .pt2-alt-card { margin-left: 0 !important; margin-right: 0 !important; }
+      .pt2-alt-row.reverse .pt2-alt-img  { order: unset; }
+      .pt2-alt-row.reverse .pt2-alt-card { order: unset; }
     }
   </style>
 
   <!-- パンくず -->
-  <div style="background: #FFFFFF; border-bottom: 1px solid #E8EDF5;">
-    <div class="pt-container" style="padding-top: 12px; padding-bottom: 12px;">
+  <div style="background: #FFFFFF; border-bottom: 1px solid #E8EDF5; position: relative; z-index: 10;">
+    <div class="pt2-container" style="padding-top: 12px; padding-bottom: 12px;">
       <nav style="font-size: 13px; color: #8FA1C4;" aria-label="パンくずリスト">
-        <a href="/" style="color: #8FA1C4; text-decoration: none; hover:color: #0F2557;">ホーム</a>
+        <a href="/" style="color: #8FA1C4; text-decoration: none;">ホーム</a>
         <span style="margin: 0 8px;">/</span>
         <a href="/products/" style="color: #8FA1C4; text-decoration: none;">ツール・商品</a>
         <span style="margin: 0 8px;">/</span>
@@ -480,456 +514,482 @@ const breadcrumbSchema = {
   </div>
 
   <!-- ===== S1: ヒーロー ===== -->
-  <section style="background: #0F2557;">
-    <div class="pt-container pt-section">
-      <div class="pt-hero-grid">
+  <section class="pt2-hero">
+    <div class="pt2-container pt2-section" style="padding-bottom: 128px;">
+      <div class="pt2-hero-grid">
 
         <!-- 左：テキスト -->
         <div style="display: flex; flex-direction: column; gap: 22px;">
-
-          <!-- 商品バッジ -->
           <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <img src="/images/pc-tenken/icon.svg" alt="" aria-hidden="true"
               style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: #fff; padding: 4px;">
             <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #5ECFDA; text-transform: uppercase; margin-bottom: 2px;">建設業ツール工房</span>
+              <span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #7BD88F; text-transform: uppercase; margin-bottom: 2px;">建設業ツール工房</span>
               <span style="display: block; font-size: 15px; font-weight: 900; color: #FFFFFF;">{PRODUCT.name}</span>
             </div>
           </div>
 
-          <!-- 見出し -->
           <h1 style="margin: 0; font-size: clamp(1.6rem, 4.2vw, 2.4rem); font-weight: 900; line-height: 1.4; color: #FFFFFF;">
             元請けに「セキュリティ対策は？」と聞かれて、困っていませんか。
           </h1>
 
-          <!-- サブ -->
           <p style="margin: 0; font-size: 15px; color: #A8BCDB; line-height: 1.95;">
             ボタンを押して、5つの質問に答えるだけ。<br>
             パソコンの設定を点検して、結果を書類で残せます。
           </p>
 
-          <!-- 価格 -->
           <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
             <span style="font-size: 2rem; font-weight: 900; color: #FFFFFF;">¥{PRODUCT.price.toLocaleString()}</span>
             <span style="font-size: 14px; color: #A8BCDB;">税込・買い切り・月額なし</span>
           </div>
 
-          <!-- 購入ボタン（準備中） -->
           <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <button
-              type="button"
-              disabled
-              style="background: #4B5563; color: #D1D5DB; font-weight: 900; font-size: 15px; padding: 14px 36px; border-radius: 999px; border: none; cursor: not-allowed;"
-            >
+            <button type="button" disabled
+              style="background: #4B5563; color: #D1D5DB; font-weight: 900; font-size: 15px; padding: 14px 36px; border-radius: 999px; border: none; cursor: not-allowed;">
               準備中
             </button>
             <span style="font-size: 12px; color: #A8BCDB;">発売時にお知らせします</span>
           </div>
           <TrialDownload product="pc-tenken" variant="hero" />
-
         </div>
 
-        <!-- 右：盾＋チェックのSVG モチーフ ＋ 仮画像 -->
+        <!-- 右：盾 SVG（緑系に変更） ＋ 仮画像 -->
         <div style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
-          <!-- 盾とチェックのモチーフ（インラインSVG） -->
           <svg width="200" height="218" viewBox="0 0 200 218" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- 外側の盾シルエット -->
             <path d="M100 8 L178 44 L178 108 C178 156 140 182 100 198 C60 182 22 156 22 108 L22 44 Z"
               fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-            <!-- 内側のティールリング -->
             <path d="M100 22 L162 54 L162 108 C162 148 130 170 100 184 C70 170 38 148 38 108 L38 54 Z"
-              fill="none" stroke="rgba(94,207,218,0.28)" stroke-width="1.5"/>
-            <!-- チェックマーク -->
+              fill="none" stroke="rgba(123,216,143,0.35)" stroke-width="1.5"/>
             <path d="M68 100 L88 120 L132 80"
-              stroke="#5ECFDA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              stroke="#7BD88F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <div class="pt-placeholder" style="aspect-ratio: 4/3; border: 2px dashed rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35); width: 100%;">
+          <div class="pt2-placeholder" style="aspect-ratio: 4/3; border: 2px dashed rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35); width: 100%; border-radius: 20px;">
             画像：点検結果シート（あとで差し替え）
           </div>
         </div>
 
       </div>
     </div>
+
+    <!-- 曲線の下端 -->
+    <svg class="pt2-hero-wave" viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height: 90px;">
+      <path d="M0 0 C480 90 960 90 1440 0 L1440 90 L0 90 Z" fill="#FFFFFF"/>
+    </svg>
   </section>
 
-  <!-- ===== S2: 共感 ===== -->
-  <section style="background: #F4F7FB;">
-    <div class="pt-container-narrow pt-section">
-      <p class="pt-eyebrow" style="text-align: center;">こんな気持ち、ありませんか</p>
-      <h2 class="pt-h2" style="text-align: center;">最近のニュース、うちのパソコンは大丈夫？</h2>
-      <p class="pt-lead" style="text-align: center; margin-bottom: 36px;">
-        対策したほうがいいのは分かっている。<br>でも、何を確かめればいいのか分からない。
-      </p>
-      <div class="pt-prob-grid">
-        {problems.map(p => (
-          <div class="pt-prob-card">
-            <div class="pt-prob-icon">?</div>
-            <p style="margin: 0; font-size: 14px; font-weight: 700; color: #1A2535; line-height: 1.65;">{p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- ===== 曲線帯の背景 + 以降のセクション ===== -->
+  <div class="pt2-wrap">
 
-  <!-- ===== S3: 3ステップ ===== -->
-  <section style="background: #FFFFFF; border-top: 1px solid #E8EDF5; border-bottom: 1px solid #E8EDF5;">
-    <div class="pt-container-narrow pt-section">
-      <p class="pt-eyebrow" style="text-align: center;">HOW IT WORKS</p>
-      <h2 class="pt-h2" style="text-align: center;">パソコンが得意でなくても、3ステップで終わります</h2>
-      <div class="pt-steps" style="margin-top: 48px;">
-        {steps.map(s => (
-          <div class="pt-step">
-            <div class="pt-step-num">{s.no}</div>
-            <div>
-              <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px; color: #0F2557;">{s.title}</p>
-              <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.8;">{s.body}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p style="margin: 32px 0 0; text-align: center; font-size: 13.5px; color: #5F6B7A; line-height: 1.85; background: #F4F7FB; border-radius: 10px; padding: 16px 24px;">
-        「推奨される状態ではありません」と出た項目は、直し方も画面でやさしく案内します。
-      </p>
-    </div>
-  </section>
+    <!-- 背景の流れる帯（SVG） -->
+    <svg class="pt2-bg-bands" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height: 11000px;">
+      <!-- 帯1: 右上がり（共感〜ステップ周辺） -->
+      <path d="M-200 180 C300 -20 900 320 1700 80 L1700 420 C900 660 300 320 -200 520 Z"
+        fill="#C8E6CE" opacity="0.90"/>
+      <!-- 帯2: 右上がり（点検項目周辺） -->
+      <path d="M-300 1200 C200 980 900 1380 1800 1100 L1800 1420 C900 1700 200 1300 -300 1520 Z"
+        fill="#D3EEDB" opacity="0.90"/>
+      <!-- 帯3: 右上がり（結果〜書類周辺） -->
+      <path d="M-200 2500 C400 2280 1000 2680 1800 2380 L1800 2700 C1000 3000 400 2600 -200 2820 Z"
+        fill="#C8E6CE" opacity="0.85"/>
+      <!-- 帯4: 右下がり（正直にお伝えします〜動作環境周辺） -->
+      <path d="M-200 5000 C400 4780 1000 5240 1800 5100 L1800 5430 C1000 5570 400 5110 -200 5330 Z"
+        fill="#D3EEDB" opacity="0.90"/>
+      <!-- 帯5: 右下がり（価格〜よくある質問周辺） -->
+      <path d="M-300 7700 C200 7920 900 7480 1800 7900 L1800 8220 C900 7800 200 8240 -300 8020 Z"
+        fill="#C8E6CE" opacity="0.90"/>
+    </svg>
 
-  <!-- ===== S4: 点検項目 ===== -->
-  <section style="background: #F4F7FB;">
-    <div class="pt-container pt-section">
-      <div style="text-align: center; margin-bottom: 40px;">
-        <p class="pt-eyebrow">CHECKLIST</p>
-        <h2 class="pt-h2">点検するのは、この11のことです</h2>
-      </div>
-
-      <!-- 自動で点検する6項目 -->
-      <div style="margin-bottom: 40px;">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
-          <span style="background: #0F2557; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 999px;">自動で点検する 6 項目</span>
-          <span style="font-size: 13px; color: #8FA1C4;">ボタンを押すだけ。設定は変更しません</span>
-        </div>
-        <div class="pt-check-grid">
-          {autoItems.map(item => (
-            <div class="pt-check-card">
-              <span class="pt-check-badge">自動</span>
-              <p style="margin: 0 0 6px; font-weight: 900; font-size: 15px; color: #0F2557;">{item.name}</p>
-              <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.75;">{item.desc}</p>
+    <!-- ===== S2: 共感 ===== -->
+    <section>
+      <div class="pt2-container-narrow pt2-section">
+        <p class="pt2-eyebrow" style="text-align: center;">こんな気持ち、ありませんか</p>
+        <h2 class="pt2-h2" style="text-align: center;">最近のニュース、うちのパソコンは大丈夫？</h2>
+        <p class="pt2-lead" style="text-align: center; margin-bottom: 40px;">
+          対策したほうがいいのは分かっている。<br>でも、何を確かめればいいのか分からない。
+        </p>
+        <div class="pt2-prob-grid">
+          {problems.map(p => (
+            <div class="pt2-prob-card">
+              <div class="pt2-prob-icon">?</div>
+              <p style="margin: 0; font-size: 14px; font-weight: 700; color: #1A2535; line-height: 1.65;">{p}</p>
             </div>
           ))}
         </div>
       </div>
+    </section>
 
-      <!-- 質問で確かめる5項目 -->
-      <div style="background: #FFFFFF; border: 1px solid #E0E8F0; border-radius: 16px; padding: 32px 36px;">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
-          <span style="background: rgba(14,124,134,0.1); color: #0E7C86; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 999px;">質問で確かめる 5 つ</span>
-          <span style="font-size: 13px; color: #8FA1C4;">「はい／いいえ／わからない」から選ぶだけ</span>
-        </div>
-        <ul class="pt-q-list" style="margin-top: 16px;">
-          {questionItems.map((q, i) => (
-            <li class="pt-q-item">
-              <span class="pt-q-num">{i + 1}</span>
-              <span style="font-size: 14.5px; color: #3B4A60; line-height: 1.75;">{q}</span>
-            </li>
+    <!-- ===== S3: 3ステップ ===== -->
+    <section>
+      <div class="pt2-container-narrow pt2-section">
+        <p class="pt2-eyebrow" style="text-align: center;">HOW IT WORKS</p>
+        <h2 class="pt2-h2" style="text-align: center;">パソコンが得意でなくても、3ステップで終わります</h2>
+        <div class="pt2-steps" style="margin-top: 48px;">
+          {steps.map(s => (
+            <div class="pt2-step-card">
+              <div class="pt2-step-num">{s.no}</div>
+              <div>
+                <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px; color: #0F2557;">{s.title}</p>
+                <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.8;">{s.body}</p>
+              </div>
+            </div>
           ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== S5: 結果と書類 ===== -->
-  <section style="background: #FFFFFF; border-top: 1px solid #E8EDF5;">
-    <div class="pt-container pt-section">
-      <div style="text-align: center; margin-bottom: 36px;">
-        <p class="pt-eyebrow">RESULT</p>
-        <h2 class="pt-h2">結果は、このように分かります</h2>
-      </div>
-
-      <!-- 結果の3種類 -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 32px;">
-        {[
-          { label: '確認できました', note: '推奨される状態でした', color: '#1D6A3A', bg: '#E8F5EE' },
-          { label: '推奨される状態ではありませんでした', note: '直し方を案内します', color: '#B45309', bg: '#FEF3E2' },
-          { label: '確認できませんでした', note: '手動での確認をお勧めします', color: '#1E5FA0', bg: '#E8F0FB' },
-        ].map(r => (
-          <div style={`background: ${r.bg}; border-radius: 10px; padding: 12px 20px; text-align: center;`}>
-            <p style={`margin: 0 0 2px; font-weight: 900; font-size: 14px; color: ${r.color};`}>{r.label}</p>
-            <p style="margin: 0; font-size: 11.5px; color: #5F6B7A;">{r.note}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- 結果画面プレースホルダー -->
-      <div style="margin-bottom: 40px;">
-        <div class="pt-placeholder" style="max-width: 640px; margin: 0 auto; aspect-ratio: 16/10;">
-          画像：結果画面（あとで差し替え）
+        </div>
+        <div style="margin-top: 32px; background: #FFFFFF; border-radius: 14px; padding: 18px 24px; box-shadow: 0 4px 14px rgba(15,37,87,0.07);">
+          <p style="margin: 0; text-align: center; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
+            「推奨される状態ではありません」と出た項目は、直し方も画面でやさしく案内します。
+          </p>
         </div>
       </div>
+    </section>
 
-      <!-- 書類2種 -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <!-- ===== S4: 点検項目 ===== -->
+    <section>
+      <div class="pt2-container pt2-section">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <p class="pt2-eyebrow">CHECKLIST</p>
+          <h2 class="pt2-h2">点検するのは、この11のことです</h2>
+        </div>
 
-        <div style="background: #F4F7FB; border-radius: 16px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 16px;">
-          <div>
-            <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #0E7C86; text-transform: uppercase;">書類 1</p>
-            <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px; color: #0F2557;">点検結果シート</p>
-            <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.8;">
+        <!-- 自動で点検する6項目 -->
+        <div style="margin-bottom: 40px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <span style="background: var(--pt2-navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 999px;">自動で点検する 6 項目</span>
+            <span style="font-size: 13px; color: #8FA1C4;">ボタンを押すだけ。設定は変更しません</span>
+          </div>
+          <div class="pt2-check-grid">
+            {autoItems.map(item => (
+              <div class="pt2-check-card">
+                <span class="pt2-check-badge">自動</span>
+                <p style="margin: 0 0 6px; font-weight: 900; font-size: 15px; color: #0F2557;">{item.name}</p>
+                <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.75;">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 質問で確かめる5項目 -->
+        <div style="background: #FFFFFF; border-radius: var(--pt2-radius); padding: 32px 36px; box-shadow: 0 4px 16px rgba(15,37,87,0.07);">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+            <span style="background: rgba(46,125,50,0.10); color: #2E7D32; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 14px; border-radius: 999px;">質問で確かめる 5 つ</span>
+            <span style="font-size: 13px; color: #8FA1C4;">「はい／いいえ／わからない」から選ぶだけ</span>
+          </div>
+          <ul class="pt2-q-list" style="margin-top: 16px;">
+            {questionItems.map((q, i) => (
+              <li class="pt2-q-item">
+                <span class="pt2-q-num">{i + 1}</span>
+                <span style="font-size: 14.5px; color: #3B4A60; line-height: 1.75;">{q}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S5: 結果と書類 ===== -->
+    <section>
+      <div class="pt2-container pt2-section">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <p class="pt2-eyebrow">RESULT</p>
+          <h2 class="pt2-h2">結果は、このように分かります</h2>
+        </div>
+
+        <!-- 結果の3種類 -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 48px;">
+          {[
+            { label: '確認できました',               note: '推奨される状態でした', color: '#1D6A3A', bg: '#E8F5EE' },
+            { label: '推奨される状態ではありませんでした', note: '直し方を案内します',    color: '#B45309', bg: '#FEF3E2' },
+            { label: '確認できませんでした',           note: '手動での確認をお勧めします', color: '#1E5FA0', bg: '#E8F0FB' },
+          ].map(r => (
+            <div style={`background: ${r.bg}; border-radius: 12px; padding: 12px 20px; text-align: center;`}>
+              <p style={`margin: 0 0 2px; font-weight: 900; font-size: 14px; color: ${r.color};`}>{r.label}</p>
+              <p style="margin: 0; font-size: 11.5px; color: #5F6B7A;">{r.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- 結果画面：左右交互（画像左・カード右） -->
+        <div class="pt2-alt-row" style="margin-bottom: 64px; align-items: stretch;">
+          <div class="pt2-alt-img">
+            <div class="pt2-placeholder" style="aspect-ratio: 16/10; height: 100%; border-radius: 20px;">
+              画像：結果画面（あとで差し替え）
+            </div>
+          </div>
+          <div class="pt2-alt-card" style="display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+            <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">結果画面</p>
+            <p style="margin: 0; font-weight: 900; font-size: 18px; color: #0F2557;">ひとつひとつ、どうだったか分かります</p>
+            <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
+              自動で確認した6項目と、質問で確かめた5つの結果を、まとめて画面に表示します。
+              「推奨される状態ではありません」と出た項目には、直し方の案内も表示します。
+            </p>
+          </div>
+        </div>
+
+        <!-- 書類2種：左右交互 -->
+        <div class="pt2-alt-row reverse">
+          <div class="pt2-alt-img" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="pt2-placeholder" style="aspect-ratio: 3/4; border-radius: 20px;">画像：点検結果シート（あとで差し替え）</div>
+          </div>
+          <div class="pt2-alt-card" style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">書類 1</p>
+            <p style="margin: 0 0 8px; font-weight: 900; font-size: 17px; color: #0F2557;">点検結果シート</p>
+            <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
               点検日とパソコン名つきで、全項目の結果を1枚にまとめたもの。取引先に「対策は？」と聞かれたときの資料に使えます。
             </p>
           </div>
-          <div class="pt-placeholder" style="aspect-ratio: 3/4;">画像：点検結果シート（あとで差し替え）</div>
         </div>
 
-        <div style="background: #F4F7FB; border-radius: 16px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 16px;">
-          <div>
-            <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #0E7C86; text-transform: uppercase;">書類 2</p>
-            <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px; color: #0F2557;">情報セキュリティ基本方針（案）</p>
-            <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.8;">
-              IPA のサンプルに、事業者名・代表者名・制定日を差し込んだ案です。そのまま、または書き換えて使えます。
+        <div style="margin-top: 48px;">
+          <div class="pt2-alt-row">
+            <div class="pt2-alt-img">
+              <div class="pt2-placeholder" style="aspect-ratio: 3/4; border-radius: 20px;">画像：情報セキュリティ基本方針（案）（あとで差し替え）</div>
+            </div>
+            <div class="pt2-alt-card" style="display: flex; flex-direction: column; gap: 12px;">
+              <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">書類 2</p>
+              <p style="margin: 0 0 8px; font-weight: 900; font-size: 17px; color: #0F2557;">情報セキュリティ基本方針（案）</p>
+              <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
+                IPA のサンプルに、事業者名・代表者名・制定日を差し込んだ案です。そのまま、または書き換えて使えます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== S6: 安心できる理由 ===== -->
+    <section style="background: var(--pt2-navy); position: relative; z-index: 1; margin: 0;">
+      <!-- 上端の曲線 -->
+      <div style="position: absolute; top: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display: block; width: 100%; height: 60px;">
+          <path d="M0 60 C480 0 960 0 1440 60 L1440 0 L0 0 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <!-- 下端の曲線 -->
+      <div style="position: absolute; bottom: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display: block; width: 100%; height: 60px;">
+          <path d="M0 0 C480 60 960 60 1440 0 L1440 60 L0 60 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="pt2-container pt2-section-sm" style="padding-top: 100px; padding-bottom: 100px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <p style="margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #7BD88F; text-transform: uppercase;">SAFETY</p>
+          <h2 style="margin: 0; font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 900; color: #FFFFFF; line-height: 1.4;">
+            勝手にいじらない、外に送らない
+          </h2>
+        </div>
+        <div class="pt2-trust-grid">
+          <div class="pt2-trust-card">
+            <div class="pt2-trust-num">01</div>
+            <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">IPA のガイドラインをもとにした点検項目</p>
+            <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
+              IPA（独立行政法人情報処理推進機構）の<a href="https://www.ipa.go.jp/security/guide/sme/about.html" target="_blank" rel="noopener" style="color: #A8BCDB; text-decoration: underline;">『中小企業の情報セキュリティ対策ガイドライン 第4.0版』</a>をもとに、点検項目を選んでいます。
             </p>
           </div>
-          <div class="pt-placeholder" style="aspect-ratio: 3/4;">画像：情報セキュリティ基本方針（案）（あとで差し替え）</div>
-        </div>
-
-      </div>
-
-      <!-- 書類グリッドのレスポンシブ用スタイル -->
-      <style>
-        @media (max-width: 639px) {
-          .pt-doc-grid { grid-template-columns: 1fr !important; }
-        }
-      </style>
-    </div>
-  </section>
-
-  <!-- ===== S6: 安心できる理由 ===== -->
-  <section style="background: #0F2557;">
-    <div class="pt-container pt-section-sm">
-      <div style="text-align: center; margin-bottom: 40px;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #5ECFDA; text-transform: uppercase;">SAFETY</p>
-        <h2 style="margin: 0; font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 900; color: #FFFFFF; line-height: 1.4;">
-          勝手にいじらない、外に送らない
-        </h2>
-      </div>
-      <div class="pt-trust-grid">
-        <div class="pt-trust-card">
-          <div class="pt-trust-num">01</div>
-          <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">IPA のガイドラインをもとにした点検項目</p>
-          <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
-            IPA（独立行政法人情報処理推進機構）の<a href="https://www.ipa.go.jp/security/guide/sme/about.html" target="_blank" rel="noopener" style="color: #A8BCDB; text-decoration: underline;">『中小企業の情報セキュリティ対策ガイドライン 第4.0版』</a>をもとに、点検項目を選んでいます。
-          </p>
-        </div>
-        <div class="pt-trust-card">
-          <div class="pt-trust-num">02</div>
-          <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">設定は一切変更しません</p>
-          <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
-            読み取って報告するだけです。常駐も監視もしません。点検が終われば、あとに何も残りません。
-          </p>
-        </div>
-        <div class="pt-trust-card">
-          <div class="pt-trust-num">03</div>
-          <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">インターネットにはつながりません</p>
-          <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
-            点検の結果は、そのパソコンの中だけに残ります。購入・ダウンロード以外にネットは使いません。
-          </p>
+          <div class="pt2-trust-card">
+            <div class="pt2-trust-num">02</div>
+            <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">設定は一切変更しません</p>
+            <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
+              読み取って報告するだけです。常駐も監視もしません。点検が終われば、あとに何も残りません。
+            </p>
+          </div>
+          <div class="pt2-trust-card">
+            <div class="pt2-trust-num">03</div>
+            <p style="margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #FFFFFF; line-height: 1.5;">インターネットにはつながりません</p>
+            <p style="margin: 0; font-size: 13.5px; color: #A8BCDB; line-height: 1.85;">
+              点検の結果は、そのパソコンの中だけに残ります。購入・ダウンロード以外にネットは使いません。
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== S7: できないこと ===== -->
-  <section style="background: #FFFFFF; border-top: 1px solid #E8EDF5; border-bottom: 1px solid #E8EDF5;">
-    <div class="pt-container-narrow pt-section">
-      <div style="margin-bottom: 32px;">
-        <p class="pt-eyebrow">LIMITATIONS</p>
-        <h2 class="pt-h2">正直にお伝えします</h2>
-        <p class="pt-lead">
-          このツールにできないことを、あらかじめお伝えします。
+    <!-- ===== S7: できないこと ===== -->
+    <section>
+      <div class="pt2-container-narrow pt2-section">
+        <div style="margin-bottom: 32px;">
+          <p class="pt2-eyebrow">LIMITATIONS</p>
+          <h2 class="pt2-h2">正直にお伝えします</h2>
+          <p class="pt2-lead">このツールにできないことを、あらかじめお伝えします。</p>
+        </div>
+        <div style="background: #FFFFFF; border-radius: var(--pt2-radius); padding: 8px 32px; box-shadow: 0 4px 16px rgba(15,37,87,0.07);">
+          <ul class="pt2-honest-list">
+            {[
+              '「これで絶対に安全」を保証するものではありません。IPAが推奨する状態かどうかを示すものです。',
+              'ウイルスの検査（スキャン）や、脆弱性の診断はしません。',
+              'IPAの「5分でできる！情報セキュリティ自社診断」の25項目をすべて点検するものではありません（自動の6項目と、質問の5つです）。',
+              'パスワードの強さは調べません。',
+              '点検するのは、動かしたそのパソコン1台です。',
+            ].map(item => (
+              <li class="pt2-honest-item">
+                <span class="pt2-honest-dash">―</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S8: 動作環境と注意 ===== -->
+    <section>
+      <div class="pt2-container-narrow pt2-section">
+        <p class="pt2-eyebrow">ENVIRONMENT</p>
+        <h2 class="pt2-h2">動作環境と使う前の注意</h2>
+
+        <div style="background: #FFFFFF; border-radius: var(--pt2-radius); padding: 8px 28px; margin-bottom: 40px; box-shadow: 0 4px 16px rgba(15,37,87,0.07); overflow-x: auto;">
+          <table class="pt2-spec-table">
+            <tbody>
+              {[
+                { label: '対応OS',         value: 'Windows 11（64ビット）。Mac・Windows 10 は対象外' },
+                { label: '形式',           value: 'インストール不要の exe 1つ（約70MB）' },
+                { label: 'インターネット', value: '購入とダウンロードのときだけ必要。点検中は使いません' },
+                { label: 'ライセンス',     value: '購入後にメールで届くキーを貼り付けて使います' },
+              ].map(row => (
+                <tr>
+                  <th>{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin: 0 0 20px; font-weight: 900; font-size: 15px; color: #0F2557;">使う前の注意</p>
+        <div class="pt2-notice-grid">
+          <div class="pt2-notice-card">
+            <div>
+              <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; color: #2E7D32; letter-spacing: 0.1em; text-transform: uppercase;">起動時</p>
+              <p style="margin: 0 0 10px; font-weight: 900; font-size: 14px; color: #0F2557;">管理者の許可を求める画面が出ます</p>
+              <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.8;">
+                設定を読み取るために必要です。設定は変更しません。
+              </p>
+            </div>
+            <div class="pt2-placeholder" style="aspect-ratio: 4/3;">画像：管理者許可ダイアログ（あとで差し替え）</div>
+          </div>
+          <div class="pt2-notice-card">
+            <div>
+              <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; color: #2E7D32; letter-spacing: 0.1em; text-transform: uppercase;">初回起動時</p>
+              <p style="margin: 0 0 10px; font-weight: 900; font-size: 14px; color: #0F2557;">Windows の確認画面（SmartScreen）が出ます</p>
+              <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.8;">
+                「詳細情報」→「実行」で起動できます。個人で開発していて、ソフトの署名の登録をしていないために出る画面です。
+              </p>
+            </div>
+            <div class="pt2-placeholder" style="aspect-ratio: 4/3;">画像：SmartScreen 確認画面（あとで差し替え）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S9: 価格と購入 ===== -->
+    <section id="price">
+      <div class="pt2-container-narrow pt2-section">
+        <p class="pt2-eyebrow">PRICE</p>
+        <h2 class="pt2-h2">¥{PRODUCT.price.toLocaleString()}、買い切りです</h2>
+        <p class="pt2-lead" style="margin-bottom: 40px;">
+          月額なし。インターネットに情報を送らないので、点検結果が外に出ることはありません。
+        </p>
+
+        <div style="background: #FFFFFF; border-radius: var(--pt2-radius); overflow: hidden; box-shadow: 0 8px 32px rgba(15,37,87,0.12); margin-bottom: 40px;">
+          <div class="pt2-price-grid">
+            <div style="background: #0F2557; padding: 36px; display: flex; flex-direction: column; gap: 0;">
+              <p style="margin: 0 0 4px; font-size: 2.2rem; font-weight: 900; color: #FFFFFF;">
+                ¥{PRODUCT.price.toLocaleString()}
+              </p>
+              <p style="margin: 0 0 24px; color: #A8BCDB; font-size: 13px;">税込・月額なし・買い切り</p>
+              <ul style="list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+                {[
+                  '設定を変更しません',
+                  'インターネットに送信しません',
+                  'デジタル商品のため、購入後の返品・返金はできません',
+                ].map(item => (
+                  <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #FFFFFF;">
+                    <span style="color: #7BD88F; font-weight: 900; flex: none;">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p style="margin: 0 0 20px; font-size: 11.5px; color: #A8BCDB; line-height: 1.75;">
+                ※ 商品の不具合や、動作環境を満たすのに動かない場合の対応は、<a href="/sct/" style="color: #A8BCDB; text-decoration: underline;">特定商取引法に基づく表記</a>をご覧ください。
+              </p>
+              <button type="button" disabled
+                style="width: 100%; background: #9CA3AF; color: #fff; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 999px; border: none; cursor: not-allowed;">
+                準備中
+              </button>
+              <TrialDownload product="pc-tenken" variant="price" />
+            </div>
+            <div style="padding: 36px; background: #FFFFFF; display: flex; flex-direction: column; gap: 0;">
+              <p style="margin: 0 0 16px; font-size: 14px; font-weight: 900; color: #0F2557;">動作環境まとめ</p>
+              <ul style="list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-direction: column;">
+                {[
+                  { label: '対応OS',    value: 'Windows 11（64ビット）' },
+                  { label: '形式',      value: 'exe 1つ（インストール不要）' },
+                  { label: 'ネット',    value: '購入・DLのみ。点検中は不要' },
+                  { label: 'ライセンス', value: 'メールで届くキーを貼るだけ' },
+                ].map((row, i) => (
+                  <li style={`display: flex; gap: 16px; padding: 10px 0; font-size: 13px; ${i !== 3 ? 'border-bottom: 1px dashed #E8F5EC;' : ''}`}>
+                    <span style="color: #8FA1C4; min-width: 80px; flex: none;">{row.label}</span>
+                    <span style="color: #1A2535; font-weight: 600;">{row.value}</span>
+                  </li>
+                ))}
+              </ul>
+              <p style="margin: 20px 0 0; font-size: 11.5px; color: #8FA1C4; line-height: 1.85;">
+                ※ Mac・Windows 10 はお使いいただけません。<br>
+                ※ 点検するのは、動かしたパソコン1台です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PurchaseFlow
+          productType="app"
+          step3Text="ファイルを開き、メールで届くライセンスキーを貼り付ければ使えます。起動時に管理者の許可を求める画面が出ます。インストール不要。"
+          hidePermanentLicense={true}
+        />
+      </div>
+    </section>
+
+    <!-- ===== S10: よくある質問 ===== -->
+    <section>
+      <div class="pt2-container-narrow pt2-section">
+        <p class="pt2-eyebrow">FAQ</p>
+        <h2 class="pt2-h2">よくある質問</h2>
+        <div class="pt2-faq-list">
+          {faqs.map(faq => (
+            <div class="pt2-faq-card">
+              <p style="margin: 0 0 10px; font-weight: 900; font-size: 15px; color: #0F2557; display: flex; gap: 10px; align-items: flex-start;">
+                <span style="color: #2E7D32; flex: none;">Q</span>
+                <span>{faq.q}</span>
+              </p>
+              <p style="margin: 0; font-size: 14px; color: #4F5F77; line-height: 1.85; display: flex; gap: 10px; align-items: flex-start;">
+                <span style="color: #0F2557; font-weight: 900; flex: none;">A</span>
+                <span>{faq.a}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+        <p style="margin: 24px 0 0; text-align: center; font-size: 13px;">
+          <a href="/faq/" style="color: #0F2557; font-weight: 700; text-decoration: underline;">その他のよくある質問 →</a>
         </p>
       </div>
-      <ul class="pt-honest-list">
-        {[
-          '「これで絶対に安全」を保証するものではありません。IPAが推奨する状態かどうかを示すものです。',
-          'ウイルスの検査（スキャン）や、脆弱性の診断はしません。',
-          'IPAの「5分でできる！情報セキュリティ自社診断」の25項目をすべて点検するものではありません（自動の6項目と、質問の5つです）。',
-          'パスワードの強さは調べません。',
-          '点検するのは、動かしたそのパソコン1台です。',
-        ].map(item => (
-          <li class="pt-honest-item">
-            <span class="pt-honest-dash">―</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== S8: 動作環境と注意 ===== -->
-  <section style="background: #F4F7FB;">
-    <div class="pt-container-narrow pt-section">
-      <p class="pt-eyebrow">ENVIRONMENT</p>
-      <h2 class="pt-h2">動作環境と使う前の注意</h2>
-
-      <!-- スペックテーブル -->
-      <div style="background: #FFFFFF; border: 1px solid #E0E8F0; border-radius: 14px; padding: 8px 28px 8px; margin-bottom: 32px; overflow-x: auto;">
-        <table class="pt-spec-table">
-          <tbody>
-            {[
-              { label: '対応OS',           value: 'Windows 11（64ビット）。Mac・Windows 10 は対象外' },
-              { label: '形式',             value: 'インストール不要の exe 1つ（約70MB）' },
-              { label: 'インターネット',   value: '購入とダウンロードのときだけ必要。点検中は使いません' },
-              { label: 'ライセンス',       value: '購入後にメールで届くキーを貼り付けて使います' },
-            ].map(row => (
-              <tr>
-                <th>{row.label}</th>
-                <td>{row.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <!-- 使う前の注意 -->
-      <p style="margin: 0 0 16px; font-weight: 900; font-size: 15px; color: #0F2557;">使う前の注意</p>
-      <div class="pt-notice-grid">
-        <div class="pt-notice-card">
-          <div>
-            <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; color: #0E7C86; letter-spacing: 0.1em; text-transform: uppercase;">起動時</p>
-            <p style="margin: 0 0 10px; font-weight: 900; font-size: 14px; color: #0F2557;">管理者の許可を求める画面が出ます</p>
-            <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.8;">
-              設定を読み取るために必要です。設定は変更しません。
-            </p>
-          </div>
-          <div class="pt-placeholder" style="aspect-ratio: 4/3;">画像：管理者許可ダイアログ（あとで差し替え）</div>
-        </div>
-        <div class="pt-notice-card">
-          <div>
-            <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; color: #0E7C86; letter-spacing: 0.1em; text-transform: uppercase;">初回起動時</p>
-            <p style="margin: 0 0 10px; font-weight: 900; font-size: 14px; color: #0F2557;">Windows の確認画面（SmartScreen）が出ます</p>
-            <p style="margin: 0; font-size: 13px; color: #5F6B7A; line-height: 1.8;">
-              「詳細情報」→「実行」で起動できます。個人で開発していて、ソフトの署名の登録をしていないために出る画面です。
-            </p>
-          </div>
-          <div class="pt-placeholder" style="aspect-ratio: 4/3;">画像：SmartScreen 確認画面（あとで差し替え）</div>
+    <!-- ===== S11: 関連記事 ===== -->
+    <section>
+      <div class="pt2-container pt2-section-sm">
+        <p class="pt2-eyebrow">RELATED</p>
+        <h2 class="pt2-h2" style="margin-bottom: 28px;">あわせて読まれています</h2>
+        <div class="pt2-related-grid">
+          {relatedArticles.map(a => (
+            <a href={a.href} class="pt2-related-card">
+              <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #2E7D32; text-transform: uppercase;">記事</span>
+              <span style="font-size: 14px; font-weight: 700; color: #1A2535; line-height: 1.65;">{a.title}</span>
+              <span style="font-size: 13px; color: #0F2557; font-weight: 700;">続きを読む →</span>
+            </a>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== S9: 価格と購入 ===== -->
-  <section style="background: #FFFFFF; border-top: 1px solid #E8EDF5;" id="price">
-    <div class="pt-container-narrow pt-section">
-      <p class="pt-eyebrow">PRICE</p>
-      <h2 class="pt-h2">¥{PRODUCT.price.toLocaleString()}、買い切りです</h2>
-      <p class="pt-lead" style="margin-bottom: 36px;">
-        月額なし。インターネットに情報を送らないので、点検結果が外に出ることはありません。
-      </p>
-
-      <!-- 価格カード -->
-      <div style="border: 2px solid #0F2557; border-radius: 18px; overflow: hidden; margin-bottom: 40px;">
-        <div class="pt-price-grid">
-          <!-- 左：価格 -->
-          <div style="background: #0F2557; padding: 36px; display: flex; flex-direction: column; gap: 0;">
-            <p style="margin: 0 0 4px; font-size: 2.2rem; font-weight: 900; color: #FFFFFF;">
-              ¥{PRODUCT.price.toLocaleString()}
-            </p>
-            <p style="margin: 0 0 24px; color: #A8BCDB; font-size: 13px;">税込・月額なし・買い切り</p>
-            <ul style="list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1;">
-              {[
-                '設定を変更しません',
-                'インターネットに送信しません',
-                'デジタル商品のため、購入後の返品・返金はできません',
-              ].map(item => (
-                <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #FFFFFF;">
-                  <span style="color: #5ECFDA; font-weight: 900; flex: none;">✓</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p style="margin: 0 0 20px; font-size: 11.5px; color: #A8BCDB; line-height: 1.75;">
-              ※ 商品の不具合や、動作環境を満たすのに動かない場合の対応は、<a href="/sct/" style="color: #A8BCDB; text-decoration: underline;">特定商取引法に基づく表記</a>をご覧ください。
-            </p>
-            <button
-              type="button"
-              disabled
-              style="width: 100%; background: #9CA3AF; color: #fff; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 999px; border: none; cursor: not-allowed;"
-            >
-              準備中
-            </button>
-            <TrialDownload product="pc-tenken" variant="price" />
-          </div>
-          <!-- 右：スペック要約 -->
-          <div style="padding: 36px; background: #FFFFFF; display: flex; flex-direction: column; gap: 0;">
-            <p style="margin: 0 0 16px; font-size: 14px; font-weight: 900; color: #0F2557;">動作環境まとめ</p>
-            <ul style="list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-direction: column;">
-              {[
-                { label: '対応OS',   value: 'Windows 11（64ビット）' },
-                { label: '形式',     value: 'exe 1つ（インストール不要）' },
-                { label: 'ネット',   value: '購入・DLのみ。点検中は不要' },
-                { label: 'ライセンス', value: 'メールで届くキーを貼るだけ' },
-              ].map((row, i) => (
-                <li style={`display: flex; gap: 16px; padding: 10px 0; font-size: 13px; ${i !== 3 ? 'border-bottom: 1px dashed #E8EDF5;' : ''}`}>
-                  <span style="color: #8FA1C4; min-width: 80px; flex: none;">{row.label}</span>
-                  <span style="color: #1A2535; font-weight: 600;">{row.value}</span>
-                </li>
-              ))}
-            </ul>
-            <p style="margin: 20px 0 0; font-size: 11.5px; color: #8FA1C4; line-height: 1.85;">
-              ※ Mac・Windows 10 はお使いいただけません。<br>
-              ※ 点検するのは、動かしたパソコン1台です。
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ご購入の流れ -->
-      <PurchaseFlow
-        productType="app"
-        step3Text="ファイルを開き、メールで届くライセンスキーを貼り付ければ使えます。起動時に管理者の許可を求める画面が出ます。インストール不要。"
-        hidePermanentLicense={true}
-      />
-    </div>
-  </section>
-
-  <!-- ===== S10: よくある質問 ===== -->
-  <section style="background: #F4F7FB; border-top: 1px solid #E8EDF5;">
-    <div class="pt-container-narrow pt-section">
-      <p class="pt-eyebrow">FAQ</p>
-      <h2 class="pt-h2">よくある質問</h2>
-      <div class="pt-faq-list">
-        {faqs.map(faq => (
-          <div class="pt-faq-card">
-            <p style="margin: 0 0 10px; font-weight: 900; font-size: 15px; color: #0F2557; display: flex; gap: 10px; align-items: flex-start;">
-              <span style="color: #0E7C86; flex: none;">Q</span>
-              <span>{faq.q}</span>
-            </p>
-            <p style="margin: 0; font-size: 14px; color: #4F5F77; line-height: 1.85; display: flex; gap: 10px; align-items: flex-start;">
-              <span style="color: #0F2557; font-weight: 900; flex: none;">A</span>
-              <span>{faq.a}</span>
-            </p>
-          </div>
-        ))}
-      </div>
-      <p style="margin: 24px 0 0; text-align: center; font-size: 13px;">
-        <a href="/faq/" style="color: #0F2557; font-weight: 700; text-decoration: underline;">その他のよくある質問 →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== S11: 関連記事 ===== -->
-  <section style="background: #FFFFFF; border-top: 1px solid #E8EDF5;">
-    <div class="pt-container pt-section-sm">
-      <p class="pt-eyebrow">RELATED</p>
-      <h2 class="pt-h2" style="margin-bottom: 28px;">あわせて読まれています</h2>
-      <div class="pt-related-grid">
-        {relatedArticles.map(a => (
-          <a href={a.href} class="pt-related-card">
-            <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #0E7C86; text-transform: uppercase;">記事</span>
-            <span style="font-size: 14px; font-weight: 700; color: #1A2535; line-height: 1.65;">{a.title}</span>
-            <span style="font-size: 13px; color: #0F2557; font-weight: 700;">続きを読む →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  </div>{/* pt2-wrap */}
 
 </BaseLayout>
