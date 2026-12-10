@@ -51,7 +51,7 @@ const faqs = [
     a: '取引先に対策を聞かれたときの資料として使えるように作っています。受け取り方は取引先によって違うので、事前に確かめてください。' },
   { q: 'Windows 10 や Mac でも使えますか？',
     a: 'Windows 11（64ビット）専用です。Windows 10 と Mac では動作を確かめていないため、対象外です。' },
-  { q: '「推奨される状態ではありませんでした」と出たら、どうすればいいですか？',
+  { q: '「見直しをおすすめします」と出たら、どうすればいいですか？',
     a: 'その項目の直し方を、画面でやさしく案内します。' },
 ];
 
@@ -563,9 +563,11 @@ const breadcrumbSchema = {
             <path d="M68 100 L88 120 L132 80"
               stroke="#7BD88F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <div class="pt2-placeholder" style="aspect-ratio: 4/3; border: 2px dashed rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35); width: 100%; border-radius: 20px;">
-            画像：点検結果シート（あとで差し替え）
-          </div>
+          <img src="/images/pc-tenken/sheet-hero.webp"
+            alt="点検結果シートの見本（自動診断の結果の表）"
+            width="1190" height="892"
+            decoding="async"
+            style="width: 100%; height: auto; border-radius: 20px; display: block; object-fit: cover; object-position: top;">
         </div>
 
       </div>
@@ -636,7 +638,7 @@ const breadcrumbSchema = {
         </div>
         <div style="margin-top: 32px; background: #FFFFFF; border-radius: 14px; padding: 18px 24px; box-shadow: 0 4px 14px rgba(15,37,87,0.07);">
           <p style="margin: 0; text-align: center; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
-            「推奨される状態ではありません」と出た項目は、直し方も画面でやさしく案内します。
+            「見直しをおすすめします」と出た項目は、直し方も画面でやさしく案内します。
           </p>
         </div>
       </div>
@@ -696,9 +698,9 @@ const breadcrumbSchema = {
         <!-- 結果の3種類 -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 48px;">
           {[
-            { label: '確認できました',               note: '推奨される状態でした', color: '#1D6A3A', bg: '#E8F5EE' },
-            { label: '推奨される状態ではありませんでした', note: '直し方を案内します',    color: '#B45309', bg: '#FEF3E2' },
-            { label: '確認できませんでした',           note: '手動での確認をお勧めします', color: '#1E5FA0', bg: '#E8F0FB' },
+            { label: '推奨どおり',                 note: 'IPAの推奨どおりでした',    color: '#2E7D32', bg: '#E8F5EC' },
+            { label: '見直しをおすすめします',         note: '直し方を案内します',        color: '#B45309', bg: '#FEF3E2' },
+            { label: '確認できませんでした',           note: '手動での確認をお勧めします', color: '#4B5563', bg: '#F1F3F5' },
           ].map(r => (
             <div style={`background: ${r.bg}; border-radius: 12px; padding: 12px 20px; text-align: center;`}>
               <p style={`margin: 0 0 2px; font-weight: 900; font-size: 14px; color: ${r.color};`}>{r.label}</p>
@@ -710,16 +712,19 @@ const breadcrumbSchema = {
         <!-- 結果画面：左右交互（画像左・カード右） -->
         <div class="pt2-alt-row" style="margin-bottom: 64px; align-items: stretch;">
           <div class="pt2-alt-img">
-            <div class="pt2-placeholder" style="aspect-ratio: 16/10; height: 100%; border-radius: 20px;">
-              画像：結果画面（あとで差し替え）
-            </div>
+            <img src="/images/pc-tenken/result.webp"
+              alt="点検が終わったあとの結果画面の見本"
+              width="1200" height="750"
+              loading="lazy" decoding="async"
+              style="width: 100%; height: 100%; border-radius: 20px; display: block; object-fit: cover; object-position: top; border: 1px solid #E3E8F0; box-shadow: 0 4px 16px rgba(15,37,87,0.10);">
+            <p style="margin: 8px 0 0; font-size: 12px; color: #6B7280;">※ 画面と書類は、見本の値で表示した例です。</p>
           </div>
           <div class="pt2-alt-card" style="display: flex; flex-direction: column; justify-content: center; gap: 14px;">
             <p style="margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">結果画面</p>
             <p style="margin: 0; font-weight: 900; font-size: 18px; color: #0F2557;">ひとつひとつ、どうだったか分かります</p>
             <p style="margin: 0; font-size: 13.5px; color: #5F6B7A; line-height: 1.85;">
               自動で確認した6項目と、質問で確かめた5つの結果を、まとめて画面に表示します。
-              「推奨される状態ではありません」と出た項目には、直し方の案内も表示します。
+              「見直しをおすすめします」と出た項目には、直し方の案内も表示します。
             </p>
           </div>
         </div>
@@ -727,7 +732,11 @@ const breadcrumbSchema = {
         <!-- 書類2種：左右交互 -->
         <div class="pt2-alt-row reverse">
           <div class="pt2-alt-img" style="display: flex; flex-direction: column; gap: 12px;">
-            <div class="pt2-placeholder" style="aspect-ratio: 3/4; border-radius: 20px;">画像：点検結果シート（あとで差し替え）</div>
+            <img src="/images/pc-tenken/sheet.webp"
+              alt="点検結果シート（PDF）の見本"
+              width="1190" height="1684"
+              loading="lazy" decoding="async"
+              style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; border-radius: 20px; display: block; border: 1px solid #E3E8F0; box-shadow: 0 4px 16px rgba(15,37,87,0.10);">
           </div>
           <div class="pt2-alt-card" style="display: flex; flex-direction: column; gap: 12px;">
             <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">書類 1</p>
@@ -741,7 +750,11 @@ const breadcrumbSchema = {
         <div style="margin-top: 48px;">
           <div class="pt2-alt-row">
             <div class="pt2-alt-img">
-              <div class="pt2-placeholder" style="aspect-ratio: 3/4; border-radius: 20px;">画像：情報セキュリティ基本方針（案）（あとで差し替え）</div>
+              <img src="/images/pc-tenken/policy.webp"
+                alt="情報セキュリティ基本方針（案）（PDF）の見本"
+                width="1200" height="1697"
+                loading="lazy" decoding="async"
+                style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; border-radius: 20px; display: block; border: 1px solid #E3E8F0; box-shadow: 0 4px 16px rgba(15,37,87,0.10);">
             </div>
             <div class="pt2-alt-card" style="display: flex; flex-direction: column; gap: 12px;">
               <p style="margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E7D32; text-transform: uppercase;">書類 2</p>
@@ -864,7 +877,6 @@ const breadcrumbSchema = {
                 設定を読み取るために必要です。設定は変更しません。
               </p>
             </div>
-            <div class="pt2-placeholder" style="aspect-ratio: 4/3;">画像：管理者許可ダイアログ（あとで差し替え）</div>
           </div>
           <div class="pt2-notice-card">
             <div>
@@ -874,7 +886,6 @@ const breadcrumbSchema = {
                 「詳細情報」→「実行」で起動できます。個人で開発していて、ソフトの署名の登録をしていないために出る画面です。
               </p>
             </div>
-            <div class="pt2-placeholder" style="aspect-ratio: 4/3;">画像：SmartScreen 確認画面（あとで差し替え）</div>
           </div>
         </div>
       </div>
