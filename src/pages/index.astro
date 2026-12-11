@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { PRODUCT, ANZEN_DAICHO, KENSETSU_BANTO } from '@/data/product';
+import { PRODUCT, ANZEN_DAICHO, KENSETSU_BANTO, PC_TENKEN } from '@/data/product';
 const featuredPosts = [
   {
     slug: 'koji-daicho-kanri-excel',
@@ -294,8 +294,8 @@ const pillars = [
       </h2>
     </div>
 
-    <!-- 3列ラインナップ -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-[18px] reveal-stagger">
+    <!-- 4列ラインナップ -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[18px] reveal-stagger">
 
       <!-- 第1弾: 発売中 -->
       <div class="reveal border border-[#0F2557] rounded-[18px] p-7 flex flex-col gap-3">
@@ -346,6 +346,23 @@ const pillars = [
           <span class="text-[12px] text-[#5A6B85]">税込・買い切り</span>
         </div>
         <a href="/products/kensetsu-banto/" class="mt-1 bg-[#9CA3AF] hover:bg-[#6B7280] text-white font-bold text-[14px] px-5 py-3 rounded-lg text-center btn-press transition-colors">詳しく見る →</a>
+      </div>
+
+      <!-- 第4弾: PCセキュリティ点検 -->
+      <div class="reveal border border-[#0F2557] rounded-[18px] p-7 flex flex-col gap-3">
+        <div class="flex gap-2 flex-wrap">
+          <span class="bg-[#9CA3AF] text-white text-[11px] font-bold px-3 py-0.5 rounded-full">準備中</span>
+          <span class="border border-[#0F2557] text-[#0F2557] text-[11px] font-bold px-3 py-0.5 rounded-full">第4弾</span>
+        </div>
+        <div class="text-[17px] font-black text-[#0F2557]">PCセキュリティ点検</div>
+        <div class="text-[13px] leading-[1.9] text-[#5A6B85]">
+          Windowsの設定をワンクリックで自動確認。元請からのセキュリティチェックに、すぐ答えられます。
+        </div>
+        <div class="mt-auto pt-3 border-t border-[#E3E8F0] flex items-baseline gap-2">
+          <span class="text-[22px] font-black text-[#0F2557]">¥{PC_TENKEN.price.toLocaleString()}</span>
+          <span class="text-[12px] text-[#5A6B85]">税込・買い切り</span>
+        </div>
+        <a href="/products/pc-tenken/" class="mt-1 bg-[#9CA3AF] hover:bg-[#6B7280] text-white font-bold text-[14px] px-5 py-3 rounded-lg text-center btn-press transition-colors">詳しく見る →</a>
       </div>
 
     </div>

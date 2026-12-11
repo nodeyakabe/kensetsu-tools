@@ -70,6 +70,16 @@ tags: ["セキュリティ", "詐欺メール", "振込先変更", "ビジネス
 > 本記事は一般的な解説です。被害に遭った場合は、取引銀行と警察に速やかにご相談ください。
 
 <div class="not-prose my-8 p-6 border-2 border-[#0F2557] rounded-xl bg-slate-50">
+  <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #0F2557;">関連商品</p>
+  <p class="text-lg font-bold text-primary-900 mb-1">PCセキュリティ点検 2026年版</p>
+  <p class="text-slate-600 text-sm mb-3">メール乗っ取りの入り口となるWindowsの設定ミスを自動でチェック。ウイルス対策・パスワード・ファイアウォールをワンクリックで確認できます。Windows用・買い切り。</p>
+  <p class="font-semibold mb-4" style="color: #0F2557;">¥980（税込・買い切り）</p>
+  <div class="flex justify-end mt-4">
+    <a href="/products/pc-tenken/" class="inline-block font-bold py-2 px-5 rounded-lg text-sm" style="color: white; text-decoration: none; background-color: #0F2557;">詳細を見る →</a>
+  </div>
+</div>
+
+<div class="not-prose my-8 p-6 border-2 border-[#0F2557] rounded-xl bg-slate-50">
   <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #0F2557;">関連商品（準備中）</p>
   <p class="text-lg font-bold text-primary-900 mb-1">建設番頭</p>
   <p class="text-slate-600 text-sm mb-3">工事ごとの入金・支払い予定を登録して資金繰り表を自動作成。黒字倒産リスクを先読み。Windows用・買い切り。</p>

@@ -28,6 +28,15 @@ export const KENSETSU_BANTO = {
   slug: '/products/kensetsu-banto/',
 } as const;
 
+/** PCセキュリティ点検 の商品定数 */
+export const PC_TENKEN = {
+  name: 'PCセキュリティ点検 2026年版',
+  price: 980,
+  priceFull: '¥980（税込・買い切り）',
+  currency: 'JPY',
+  slug: '/products/pc-tenken/',
+} as const;
+
 /** 体験版の設定 — available: false の間はボタン非表示 */
 export type TrialConfig = {
   available: boolean;

@@ -7,8 +7,7 @@ export default defineConfig({
   site: 'https://kensetsu-tools.com',
   integrations: [
     tailwind(),
-    // 発売時に filter を外す（pc-tenken は noindex・準備中のためサイトマップから除外）
-    sitemap({ filter: (page) => !page.includes('/products/pc-tenken/') }),
+    sitemap(),
   ],
   markdown: {
     remarkPlugins: [remarkCjkFriendly],

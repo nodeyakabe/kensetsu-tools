@@ -92,6 +92,16 @@ tags: ["セキュリティ", "SCS評価制度", "元請", "一人親方", "SECUR
 
 <div class="not-prose my-8 p-6 border-2 border-[#0F2557] rounded-xl bg-slate-50">
   <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #0F2557;">関連商品</p>
+  <p class="text-lg font-bold text-primary-900 mb-1">PCセキュリティ点検 2026年版</p>
+  <p class="text-slate-600 text-sm mb-3">Windowsの設定をワンクリックで自動確認。元請のチェックシートに「はい」と答えられる状態かどうか、今すぐ確かめられます。Windows用・買い切り。</p>
+  <p class="font-semibold mb-4" style="color: #0F2557;">¥980（税込・買い切り）</p>
+  <div class="flex justify-end mt-4">
+    <a href="/products/pc-tenken/" class="inline-block font-bold py-2 px-5 rounded-lg text-sm" style="color: white; text-decoration: none; background-color: #0F2557;">詳細を見る →</a>
+  </div>
+</div>
+
+<div class="not-prose my-8 p-6 border-2 border-[#0F2557] rounded-xl bg-slate-50">
+  <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: #0F2557;">関連商品</p>
   <p class="text-lg font-bold text-primary-900 mb-1">シンプル安全台帳</p>
   <p class="text-slate-600 text-sm mb-3">作業員の資格・健康診断・緊急連絡先を、インターネットに送らずPCの中だけで管理。預かった個人情報の置き場所を1つにまとめられます。Windows用・買い切り。</p>
   <p class="font-semibold mb-4" style="color: #0F2557;">¥9,800（税込・買い切り）</p>
