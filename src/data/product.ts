@@ -35,6 +35,8 @@ export const PC_TENKEN = {
   priceFull: '¥980（税込・買い切り）',
   currency: 'JPY',
   slug: '/products/pc-tenken/',
+  /** true にすると購入ボタンが出る（段階4で true に変更） */
+  onSale: false,
 } as const;
 
 /** 体験版の設定 — available: false の間はボタン非表示 */
