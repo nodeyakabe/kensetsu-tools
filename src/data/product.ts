@@ -36,7 +36,7 @@ export const PC_TENKEN = {
   currency: 'JPY',
   slug: '/products/pc-tenken/',
   /** true にすると購入ボタンが出る（段階4で true に変更） */
-  onSale: false,
+  onSale: true,
 } as const;
 
 /** 体験版の設定 — available: false の間はボタン非表示 */

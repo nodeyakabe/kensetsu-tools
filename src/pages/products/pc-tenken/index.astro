@@ -76,7 +76,7 @@ const productSchema = {
     "@type": "Offer",
     "price": String(PRODUCT.price),
     "priceCurrency": PRODUCT.currency,
-    "availability": "https://schema.org/PreOrder",
+    "availability": "https://schema.org/InStock",
     "url": `${siteUrl}/products/pc-tenken/`,
     "priceValidUntil": priceValidUntil,
   },
@@ -543,11 +543,10 @@ const breadcrumbSchema = {
           </div>
 
           <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <button type="button" disabled
-              style="background: #4B5563; color: #D1D5DB; font-weight: 900; font-size: 15px; padding: 14px 36px; border-radius: 999px; border: none; cursor: not-allowed;">
-              準備中
+            <button id="buy-btn-pctenken-hero" type="button"
+              style="background: #F59E0B; color: #FFFFFF; font-weight: 900; font-size: 15px; padding: 14px 36px; border-radius: 999px; border: none; cursor: pointer;">
+              ¥{PRODUCT.price.toLocaleString()}で購入する（追加費用なし）
             </button>
-            <span style="font-size: 12px; color: #A8BCDB;">発売時にお知らせします</span>
           </div>
           <TrialDownload product="pc-tenken" variant="hero" />
         </div>
@@ -921,9 +920,9 @@ const breadcrumbSchema = {
               <p style="margin: 0 0 20px; font-size: 11.5px; color: #A8BCDB; line-height: 1.75;">
                 ※ 商品の不具合や、動作環境を満たすのに動かない場合の対応は、<a href="/sct/" style="color: #A8BCDB; text-decoration: underline;">特定商取引法に基づく表記</a>をご覧ください。
               </p>
-              <button type="button" disabled
-                style="width: 100%; background: #9CA3AF; color: #fff; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 999px; border: none; cursor: not-allowed;">
-                準備中
+              <button id="buy-btn-pctenken" type="button"
+                style="width: 100%; background: #0F2557; color: #fff; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 999px; border: none; cursor: pointer;">
+                ¥{PRODUCT.price.toLocaleString()}で購入する（追加費用なし）
               </button>
               <TrialDownload product="pc-tenken" variant="price" />
             </div>
@@ -1003,3 +1002,55 @@ const breadcrumbSchema = {
   </div>{/* pt2-wrap */}
 
 </BaseLayout>
+
+<!-- エラートースト -->
+<div
+  id="pctenken-buy-toast"
+  class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 items-center gap-3 bg-red-600 text-white font-bold px-6 py-4 rounded-xl shadow-lg text-sm"
+  role="alert"
+  aria-live="assertive"
+>
+  <span>決済ページへの接続に失敗しました。しばらくしてからもう一度お試しください。</span>
+</div>
+
+<script>
+  function showPctenkenToast() {
+    const t = document.getElementById('pctenken-buy-toast');
+    if (!t) return;
+    t.classList.remove('hidden');
+    t.classList.add('flex');
+    setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 4000);
+  }
+
+  async function handlePctenkenBuy(btn: HTMLButtonElement) {
+    const allBtns = ['buy-btn-pctenken-hero', 'buy-btn-pctenken']
+      .map(id => document.getElementById(id) as HTMLButtonElement | null)
+      .filter(Boolean) as HTMLButtonElement[];
+    allBtns.forEach(b => { b.disabled = true; });
+    const orig = btn.textContent;
+    btn.textContent = '読み込み中…';
+    try {
+      const res = await fetch('/api/create-checkout-pctenken', { method: 'POST' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data?.url) throw new Error('no url');
+      window.location.href = data.url;
+    } catch {
+      showPctenkenToast();
+      allBtns.forEach(b => { b.disabled = false; });
+      btn.textContent = orig ?? '';
+    }
+  }
+
+  function initPctenkenBuyButtons() {
+    ['buy-btn-pctenken-hero', 'buy-btn-pctenken'].forEach(id => {
+      const b = document.getElementById(id) as HTMLButtonElement | null;
+      if (!b || b.dataset.buyInit) return;
+      b.dataset.buyInit = '1';
+      b.addEventListener('click', () => handlePctenkenBuy(b!));
+    });
+  }
+
+  initPctenkenBuyButtons();
+  document.addEventListener('astro:page-load', initPctenkenBuyButtons);
+</script>
