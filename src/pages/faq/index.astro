@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { faqReceive, faqPayment, faqBugSupport } from '@/data/faq-excerpts';
-import { PRODUCT, ANZEN_DAICHO, TRIALS } from '@/data/product';
+import { PRODUCT, ANZEN_DAICHO, PC_TENKEN, TRIALS } from '@/data/product';
 
 const siteUrl = 'https://kensetsu-tools.com';
 
@@ -108,7 +108,39 @@ const anzenFaqs = [
   },
 ];
 
-const allFaqs = [...purchaseFaqs, ...kojiFaqs, ...anzenFaqs];
+// PCセキュリティ点検
+const pcTenkenFaqs = [
+  {
+    q: 'PCセキュリティ点検はどんな人向けですか？',
+    a: 'パソコンに詳しくない一人親方・個人事業主・小規模事業者の方を主な対象としています。ボタンを押すとWindowsの設定を6項目読み取り、続けて5つの質問に3択で答えると、結果を画面とPDFで確認できます。',
+  },
+  {
+    q: 'PCセキュリティ点検は、どのパソコンで使えますか？',
+    a: 'Windows 11（64ビット）専用です。Windows 10 と Mac では動作を確かめていないため、対象外です。インストールは不要で、zipを展開したファイルを開き、メールで届くライセンスキーを貼り付ければ使えます。',
+  },
+  {
+    q: 'PCセキュリティ点検を開くと、確認の画面が出ます。問題ありませんか？',
+    a: '2種類の画面が出ます。1つは、初回に出るWindowsの確認画面（SmartScreen）です。個人で開発していて、ソフトの署名の登録をしていないために出るもので、「詳細情報」→「実行」で起動できます。もう1つは、管理者の許可を求める画面です。設定を読み取るために必要なもので、「はい」を押すと進みます。設定は変更しません。',
+  },
+  {
+    q: '点検すると、パソコンの設定が変わりますか？結果は外部に送られますか？',
+    a: 'どちらもありません。設定は読み取るだけで、変更しません。点検結果をインターネットに送ることもなく、使うときのインターネット接続も不要です（購入・ダウンロード時のみ必要）。',
+  },
+  {
+    q: 'ウイルスの検査もできますか？',
+    a: 'いいえ。ウイルスの検査（スキャン）や脆弱性の診断は行いません。ウイルス対策ソフトが動いているかなど、パソコンの設定が推奨される状態かどうかを確かめるツールです。安全を保証するものではありません。',
+  },
+  {
+    q: 'IPA（情報処理推進機構）が認めたツールですか？',
+    a: 'いいえ。IPAの公認や認定を受けたものではありません。IPAの「中小企業の情報セキュリティ対策ガイドライン 第4.0版」をもとに、当工房が独自に作ったツールです。',
+  },
+  {
+    q: '1つ買えば、複数のパソコンを点検できますか？',
+    a: 'はい、同じ事業者の中であれば複数のパソコンで使えます。1回の点検で確かめるのは、動かしたそのパソコン1台だけなので、パソコンごとに動かしてください。',
+  },
+];
+
+const allFaqs = [...purchaseFaqs, ...kojiFaqs, ...anzenFaqs, ...pcTenkenFaqs];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -137,12 +169,13 @@ const sections = [
   { id: 'purchase',    label: 'ご購入について',            faqs: purchaseFaqs },
   { id: 'koji-daicho', label: 'シンプル工事台帳', faqs: kojiFaqs },
   { id: 'anzen-daicho', label: 'シンプル安全台帳',          faqs: anzenFaqs },
+  { id: 'pc-tenken', label: 'PCセキュリティ点検', faqs: pcTenkenFaqs },
 ];
 ---
 
 <BaseLayout
   title="よくある質問"
-  description="建設業ツール工房の商品（シンプル工事台帳・シンプル安全台帳）に関するよくある質問。購入・受け取り方法、Mac/Windows対応、サポート内容など。"
+  description="建設業ツール工房の商品（シンプル工事台帳・シンプル安全台帳・PCセキュリティ点検）に関するよくある質問。購入・受け取り方法、Mac/Windows対応、サポート内容など。"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -225,7 +258,7 @@ const sections = [
       ))}
 
       <!-- 商品ページへの導線 -->
-      <div class="mt-4 grid sm:grid-cols-2 gap-4">
+      <div class="mt-4 grid sm:grid-cols-3 gap-4">
         <a href="/products/koji-daicho/" class="block bg-[#FDEBC8] border border-[#F59E0B] rounded-2xl p-6 text-center hover:bg-[#FDE0A0] transition-colors">
           <p class="text-[#1A2B4A] font-bold mb-1">シンプル工事台帳</p>
           <p class="text-[#44536E] text-sm mb-3">¥{PRODUCT.price.toLocaleString()}（税込・買い切り）</p>
@@ -235,6 +268,11 @@ const sections = [
           <p class="text-[#1A2B4A] font-bold mb-1">シンプル安全台帳</p>
           <p class="text-[#44536E] text-sm mb-3">¥{ANZEN_DAICHO.price.toLocaleString()}（税込・買い切り）</p>
           <span class="text-[#11512F] font-bold text-sm">商品詳細・購入 →</span>
+        </a>
+        <a href={PC_TENKEN.slug} class="block bg-[#E4EBF6] border border-[#0F2557] rounded-2xl p-6 text-center hover:bg-[#D3DEF0] transition-colors">
+          <p class="text-[#1A2B4A] font-bold mb-1">PCセキュリティ点検</p>
+          <p class="text-[#44536E] text-sm mb-3">¥{PC_TENKEN.price.toLocaleString()}（税込・買い切り）</p>
+          <span class="text-[#0F2557] font-bold text-sm">商品詳細・購入 →</span>
         </a>
       </div>
 
